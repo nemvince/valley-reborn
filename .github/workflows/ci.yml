@@ -35,10 +35,13 @@ jobs:
         include:
           - os: ubuntu-latest
             asset: valley-reborn-linux-x86_64
+            binary: ValleyReborn
           - os: windows-latest
             asset: valley-reborn-windows-x86_64.exe
+            binary: ValleyReborn.exe
           - os: macos-latest
             asset: valley-reborn-macos-arm64
+            binary: ValleyReborn
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
@@ -46,7 +49,7 @@ jobs:
       - run: uv sync --locked
       - run: uv run pyinstaller --noconfirm --clean --onefile --windowed --name ValleyReborn --paths src src/valleyreborn/__main__.py
       - shell: bash
-        run: cp dist/ValleyReborn* "${{ matrix.asset }}"
+        run: cp "dist/${{ matrix.binary }}" "${{ matrix.asset }}"
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.asset }}
