@@ -23,6 +23,8 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: uv run python -c "import os, valleyreborn; assert 'v' + valleyreborn.__version__ == os.environ['GITHUB_REF_NAME'], (valleyreborn.__version__, os.environ['GITHUB_REF_NAME'])"
 
   build:
     needs: test

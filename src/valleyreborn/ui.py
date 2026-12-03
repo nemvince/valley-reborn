@@ -32,7 +32,7 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from . import config
+from . import __version__, config
 from .firewall import check_firewall
 from .server import RECORD_TYPES, DNSServer, record_details, record_value
 from .theme import stylesheet
@@ -315,7 +315,7 @@ class DNSServerUI(QMainWindow):
         super().__init__()
         self.mode = "auto"
         self.dns_thread = None
-        self.setWindowTitle("Valley Reborn DNS")
+        self.setWindowTitle(f"Valley Reborn DNS {__version__}")
         self.setMinimumSize(880, 560)
         self.resize(1040, 680)
         self.status_message.connect(self.updateStatus)
@@ -397,6 +397,10 @@ class DNSServerUI(QMainWindow):
         self.statusBar.setContentsMargins(8, 4, 8, 4)
         self.setStatusBar(self.statusBar)
         self.record_count_label = QLabel("0 records")
+        version_label = QLabel(f"v{__version__}")
+        version_label.setObjectName("hint")
+        version_label.setContentsMargins(0, 0, 10, 0)
+        self.statusBar.addPermanentWidget(version_label)
         self.statusBar.addPermanentWidget(self.record_count_label)
         config_label = QLabel(f"Config: {config.config_path()}")
         config_label.setObjectName("hint")
@@ -629,7 +633,7 @@ class DNSServerUI(QMainWindow):
         QMessageBox.about(
             self,
             "About Valley Reborn DNS",
-            "Valley Reborn DNS\n\n"
+            f"Valley Reborn DNS {__version__}\n\n"
             "A small local DNS server for your own records, made by @nemvince "
             "for Völgyi Iván.\n\n"
             "Add A, AAAA, CNAME, TXT, MX, NS, SRV, CAA and PTR records. Unknown "

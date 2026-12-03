@@ -81,8 +81,11 @@ The result is in `dist/` (`ValleyReborn` or `ValleyReborn.exe`).
 
 ## Release
 
-Push a new `v*` tag. CI runs the tests on all three platforms, builds a
-standalone binary on each, and publishes them to a GitHub Release:
+The version lives in `src/valleyreborn/__init__.py` and is shown in the app
+title, status bar and About dialog. Bump it before tagging; CI rejects a tag
+that does not match. Push a new `v*` tag, and CI runs the tests on all three
+platforms, builds a standalone binary on each, and publishes them to a GitHub
+Release:
 
 ```sh
 git tag v0.1.0
