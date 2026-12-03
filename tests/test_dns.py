@@ -3,8 +3,7 @@ import threading
 
 from dnslib import QTYPE, RR, A, DNSRecord
 
-from valleyreborn.app import DNSServer
-from valleyreborn.server import record_details
+from valleyreborn.server import DNSServer, record_details
 
 
 def make_server():
