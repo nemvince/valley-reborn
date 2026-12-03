@@ -7,3 +7,9 @@ run = "uv run pytest"
 
 [tasks.build]
 run = "uv run pyinstaller --noconfirm --clean --onefile --windowed --name ValleyReborn --paths src src/valleyreborn/__main__.py"
+
+[tasks.lint]
+run = "uv run ruff check --fix ."
+
+[tasks.format]
+run = "uv run ruff format ."

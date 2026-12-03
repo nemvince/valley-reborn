@@ -1,7 +1,9 @@
 # Valley Reborn DNS
 
-A small local DNS server with a Qt desktop UI. Add `A`/`AAAA` records and it
-answers UDP queries on port 53 from a per-user JSON config.
+A small local DNS server with a Qt desktop UI. Add `A`/`AAAA`/`CNAME`/`TXT`/`MX`/`NS`/`SRV`/`CAA`/`PTR` records, forward unknown lookups to an
+upstream resolver, and switch between light/dark/system theme. Answers UDP
+queries on port 53 from a per-user JSON config. Theme, upstream resolver, listen
+port and answer TTL live in the Settings dialog.
 
 Runs on Windows, macOS and Linux. The Windows-only firewall rule check is
 skipped elsewhere.
@@ -58,6 +60,15 @@ firewall prompt if you skip it. On Linux, stop or reconfigure
 
 ```sh
 uv run pytest
+```
+
+## Lint and format
+
+[ruff](https://docs.astral.sh/ruff/) handles both; settings are in `pyproject.toml`.
+
+```sh
+mise run lint     # uv run ruff check --fix .
+mise run format   # uv run ruff format .
 ```
 
 ## Build a standalone binary
