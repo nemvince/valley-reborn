@@ -1,0 +1,9 @@
+[tools]
+python = "3.12"
+uv = "latest"
+
+[tasks.test]
+run = "uv run pytest"
+
+[tasks.build]
+run = "uv run pyinstaller --noconfirm --clean --onefile --windowed --name ValleyReborn --paths src src/valleyreborn/__main__.py"
